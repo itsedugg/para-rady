@@ -100,7 +100,7 @@ function celebrate() {
 blow.addEventListener("click", () => {
   const candlesOut = cake.classList.toggle("candles-out");
   blow.textContent = candlesOut ? "Volver a encender" : "Soplar las velitas";
-  wishMessage.textContent = candlesOut ? "¡Que se te cumpla, Rady! ♡" : originalWishText;
+  wishMessage.textContent = candlesOut ? "¡Que se te cumpla, mi amor!" : originalWishText;
 
   if (candlesOut) {
     celebrate();
