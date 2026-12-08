@@ -34,28 +34,41 @@ if (updateCountdown()) {
 
 const letter = document.getElementById("letter");
 const music = document.getElementById("music");
-const musicPlayer = document.getElementById("music-player");
-const musicUrl = "https://open.spotify.com/embed/track/6TvxPS4fj4LUdjw2es4g21?theme=0";
+const songAudio = document.getElementById("song-audio");
+const songLine = document.getElementById("song-line");
+const songNext = document.getElementById("song-next");
+const songError = document.getElementById("song-error");
+let songStarted = false;
+let shownLyric = -1;
 
-function loadMusic() {
-  const player = document.createElement("iframe");
-  player.src = musicUrl;
-  player.title = "Slipping Through My Fingers, de ABBA, en Spotify";
-  player.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
-  musicPlayer.replaceChildren(player);
+function updateLyrics() {
+  const time = songAudio.currentTime;
+  const active = songLyrics.findIndex(([start, end]) => start <= time && time < end);
+  if (active === shownLyric) return;
+
+  shownLyric = active;
+  songLine.textContent = songLyrics[active]?.[2] ?? "♪";
+  const next = active >= 0 && songLyrics[active + 1];
+  songNext.textContent = next && next[0] - songLyrics[active][1] < 3 ? next[2] : "";
 }
+
+songAudio.addEventListener("timeupdate", updateLyrics);
+songAudio.addEventListener("seeked", updateLyrics);
+songAudio.addEventListener("error", () => {
+  songError.hidden = false;
+});
 
 document.querySelectorAll("[data-open]").forEach((button) => {
   button.addEventListener("click", () => {
     const panel = button.dataset.open === "letter" ? letter : music;
     document.querySelector("dialog[open]")?.close();
     panel.showModal();
-    if (panel === music) loadMusic();
+    if (!songStarted) {
+      songStarted = true;
+      songAudio.play().catch(() => {});
+    }
+    if (panel === music) updateLyrics();
   });
-});
-
-music.addEventListener("close", () => {
-  if (!music.open) musicPlayer.replaceChildren();
 });
 
 for (const panel of [letter, music]) {

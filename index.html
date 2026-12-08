@@ -10,8 +10,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baskervville&family=Cormorant+Garamond:ital,wght@1,700&family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=2">
-  <script src="./rady.js?v=2" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=3">
+  <script src="./song-lyrics.js" defer></script>
+  <script src="./rady.js?v=3" defer></script>
 </head>
 <body>
   <header class="topbar" id="inicio">
@@ -100,10 +101,13 @@
       <button class="close" aria-label="Cerrar la música" autofocus>×</button>
     </form>
     <p class="letter-stamp" aria-hidden="true">♫</p>
-    <h2 id="music-title">Una canción para ti</h2>
-    <p class="track"><strong>Slipping Through My Fingers</strong><br>ABBA</p>
-    <div id="music-player"></div>
-    <a class="secondary" href="https://www.youtube.com/watch?v=M0uvj9dlpME" target="_blank" rel="noopener noreferrer">Escuchar completa en YouTube</a>
+    <h2 id="music-title" lang="en">Slipping Through My Fingers</h2>
+    <div class="song-lines" role="region" aria-label="Letra sincronizada" lang="en">
+      <p id="song-line">♪</p>
+      <p id="song-next" aria-hidden="true"></p>
+    </div>
+    <audio id="song-audio" src="./slipping-through-my-fingers.mp3" controls preload="none" aria-label="Reproductor de la canción"></audio>
+    <p id="song-error" class="song-error" role="status" hidden>No se pudo cargar la canción.</p>
   </dialog>
 
   <div class="confetti" id="confetti" aria-hidden="true"></div>
