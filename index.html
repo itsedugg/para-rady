@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff2f6">
+  <meta name="description" content="Una cartita, una canción y un deseo para celebrar los 21 de Rady.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Felices 21, Rady ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./rady.js" defer></script>
+</head>
+<body>
+  <header class="topbar" id="inicio">
+    <div class="shell topbar-inner">
+      <a class="wordmark" href="#inicio"><span aria-hidden="true">♥</span> Para Rady</a>
+      <button class="music-button" type="button" data-open="music">
+        <span class="music-icon" aria-hidden="true">♫</span> La canción
+      </button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="birthday-heading">
+      <div class="welcome">
+        <p class="date"><span aria-hidden="true">✧</span> 8 de diciembre <span aria-hidden="true">✧</span></p>
+        <h1 id="birthday-heading">Felices 21,<br><em>Rady</em><span class="title-heart" aria-hidden="true">♡</span></h1>
+        <p class="greeting">Hoy toca celebrar lo bonito de que existas. Te hice este rinconcito rosa para que tus 21 empiecen con una sonrisa.</p>
+        <button class="primary" type="button" data-open="letter">
+          <span class="envelope" aria-hidden="true"></span> Abre tu cartita
+        </button>
+
+        <div class="countdown" id="countdown" hidden>
+          <p>Falta para tus 21 en Panamá</p>
+          <div class="clock" role="timer">
+            <span class="unit"><strong id="hours">00</strong><span>horas</span></span>
+            <span class="clock-dot" aria-hidden="true">:</span>
+            <span class="unit"><strong id="minutes">00</strong><span>min</span></span>
+            <span class="clock-dot" aria-hidden="true">:</span>
+            <span class="unit"><strong id="seconds">00</strong><span>seg</span></span>
+          </div>
+        </div>
+        <p class="midnight" id="midnight" role="status" hidden><span aria-hidden="true">✦</span> ¡Ya llegaron tus 21!</p>
+      </div>
+
+      <figure class="postcard">
+        <span class="postcard-sparkle" aria-hidden="true">✧</span>
+        <div class="photo-mat">
+          <div class="tape" aria-hidden="true"></div>
+          <img src="./my-melody.jpg" alt="My Melody con un moño rosa y un pastel de fresas con las velitas 2 y 1." width="1000" height="1250" fetchpriority="high">
+          <figcaption>con mucho cariño <span aria-hidden="true">♡</span></figcaption>
+        </div>
+        <span class="postcard-heart" aria-hidden="true">♥</span>
+      </figure>
+    </section>
+
+    <section class="wish" aria-labelledby="wish-heading">
+      <div class="wish-art" aria-hidden="true">
+        <span class="wish-star">✦</span>
+        <div class="cake" id="cake">
+          <div class="candles">
+            <div class="candle"><i class="flame"></i>2</div>
+            <div class="candle"><i class="flame"></i>1</div>
+          </div>
+          <div class="icing"></div>
+          <div class="cake-body">♥</div>
+          <div class="plate"></div>
+        </div>
+        <span class="wish-heart">♡</span>
+      </div>
+      <div class="wish-copy">
+        <h2 id="wish-heading">Pide un deseo</h2>
+        <p id="wish-message" aria-live="polite">Cierra los ojitos un segundo, piensa en algo bonito y toca el botón para soplar.</p>
+        <button class="secondary" id="blow" type="button">Soplar las velitas</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell footer">Feliz cumpleaños, Rady <span aria-hidden="true">♥</span></footer>
+
+  <dialog class="panel letter" id="letter" aria-labelledby="letter-title">
+    <form method="dialog" class="close-form">
+      <button class="close" aria-label="Cerrar la carta" autofocus>×</button>
+    </form>
+    <p class="letter-stamp" aria-hidden="true">♥</p>
+    <h2 id="letter-title">Querida Rady,</h2>
+    <!-- Edita aquí la dedicatoria para personalizar la cartita. -->
+    <p>Qué bonito poder celebrar tus 21. Ojalá este año te traiga razones para reír hasta que te duela la pancita, abrazos de los que hacen bien y ratitos que quieras guardar para siempre.</p>
+    <p>Que hoy te consientan mucho y tengas tiempo de pedir un deseo gigante. Por mi parte, quería que el día empezara con un detalle hecho para ti, una canción bonita y todo el rosa que cupiera en la pantalla.</p>
+    <p class="signature">Con mucho cariño, <span aria-label="un corazón">♡</span></p>
+    <button class="secondary" type="button" data-open="music">Escuchar la canción</button>
+  </dialog>
+
+  <dialog class="panel music" id="music" aria-labelledby="music-title">
+    <form method="dialog" class="close-form">
+      <button class="close" aria-label="Cerrar la música" autofocus>×</button>
+    </form>
+    <p class="letter-stamp" aria-hidden="true">♫</p>
+    <h2 id="music-title">Una canción para ti</h2>
+    <p class="track"><strong>Slipping Through My Fingers</strong><br>ABBA</p>
+    <div id="music-player"></div>
+    <a class="secondary" href="https://www.youtube.com/watch?v=hRr7qRb-7k4" target="_blank" rel="noopener noreferrer">Escuchar completa en YouTube</a>
+  </dialog>
+
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+</body>
+</html>
